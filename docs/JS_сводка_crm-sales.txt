@@ -1,0 +1,248 @@
+СВОДКА ПО JAVASCRIPT — ПРОЕКТ CRM «СБЫТ»
+Дата: 27.11.2026
+Репозиторий: https://github.com/mober12/crm-sales
+
+========================================================
+1. ОБЩЕЕ
+========================================================
+
+Всего JS-файлов: 5.
+Всего строк: 1652.
+Примерный размер: 51 КБ.
+
+Внешних библиотек, сборщика и фреймворков нет.
+Используются только нативные ES-модули и браузерные API.
+
+Точка входа: js/app.js.
+В index.html подключено через <script type="module" src="js/app.js"></script>.
+
+Структура JS:
+
+  data.js      982 строки  данные и справочники
+  format.js     76 строк   форматирование
+  selectors.js 132 строки  вычисления и выборки
+  render.js    311 строк   построение DOM
+  app.js       151 строка  сборка и монтирование
+
+========================================================
+2. js/data.js — ДАННЫЕ И СПРАВОЧНИКИ
+========================================================
+
+Экспортируется 11 констант:
+
+  DEMO_DATE           дата демо-среза: 2026-11-27
+  CLIENT_STATUSES     5 статусов клиентов
+  CLIENT_SEGMENTS     3 сегмента
+  DEAL_STAGES         6 этапов сделки: подпись, тон, ранг
+  DEAL_STAGE_ORDER    порядок этапов для воронки
+  ACTIVE_STAGES       этапы, считающиеся "в работе"
+  ACTIVITY_TYPES      5 типов активностей
+  ACTIVITY_STATUSES   3 статуса задач
+  clients             массив клиентов
+  deals               массив сделок
+  activities          массив активностей
+
+Состав данных:
+
+  Сущность     Записей   Полей   Вложенность
+  clients        16        12      tags[], lastTouch{}
+  deals          20        12      history[]
+  activities     20        11      checklist[]
+
+Поля клиента:
+  id, company, segment, contactName, contactRole, email,
+  phone, city, status, createdAt, tags, lastTouch
+
+Поля сделки:
+  id, title, clientId, amount, currency, stage, probability,
+  owner, source, createdAt, expectedCloseAt, history
+
+Поля активности:
+  id, type, title, description, clientId, dealId, dueAt,
+  status, owner, priority, checklist
+
+Связи между сущностями сделаны через clientId и dealId.
+
+Фиксированные статусы:
+  клиенты: lead, qualified, active, paused, churned
+  сделки: new, qualification, proposal, negotiation, won, lost
+  активности: planned, done, overdue
+
+Вложенных элементов:
+  32 тега, 48 записей истории сделок, 18 пунктов чек-листов.
+
+========================================================
+3. js/format.js — ФОРМАТИРОВАНИЕ
+========================================================
+
+9 экспортируемых функций:
+
+  formatMoney(value, { compact })  рубли через Intl.NumberFormat
+  formatDateWithYear(isoDate)      дата вида "27 нояб. 2026"
+  formatDateTime(isoDate)          дата + время "27 нояб., 09:30"
+  datePart(isoDate)                берёт YYYY-MM-DD из ISO-строки
+  pluralize(count, forms)          сделка / сделки / сделок
+  countLabel(count, forms)         "20 сделок", "16 клиентов"
+  initials(name)                   инициалы
+  telHref(phone)                   tel:-ссылка без лишних символов
+  percent(value)                   округляет и добавляет %
+
+Используется:
+  Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB" })
+  notation: "compact" для KPI
+  Intl.DateTimeFormat с timeZone: "Europe/Moscow"
+  new Date(isoDate)
+  slice(), split(), replace(), toUpperCase(), toLowerCase()
+  Math.abs(), Math.round()
+
+Функции не работают с DOM и не меняют входные данные.
+
+========================================================
+4. js/selectors.js — ВЫЧИСЛЕНИЯ И ВЫБОРКИ
+========================================================
+
+10 экспортируемых функций:
+
+  indexById(records)          Map из id для быстрого поиска
+  getActiveDeals(deals)       сделки на активных этапах
+  getPipelineStats(deals)     количество и сумма "в работе"
+  getWinStats(deals)          победы, поражения, конверсия
+  getActivityStats(activities) просрочено/сегодня/впереди/выполнено
+  getFunnelStats(deals)       данные для воронки по этапам
+  getManagerLoad(deals)       группировка сделок по владельцам
+  sortDealsForTable(deals)    сортировка по рангу этапа и дате закрытия
+  sortClientsForDisplay()     активные выше, затем по дате контакта
+  groupActivities(activities) 4 группы задач с сортировкой внутри
+
+Используется:
+  filter(), map(), reduce(), sort(), forEach(), includes()
+  Map, Object.entries()
+  spread: [...deals], [...byOwner.values()]
+  localeCompare() для сортировки ISO-дат
+  оператор ?? для значений по умолчанию
+
+Фактические расчёты:
+  активных сделок: 14 на 23 170 000 RUB
+  выиграно 3, проиграно 3, конверсия 50%
+  активности: 3 просрочено, 5 сегодня, 4 будущих, 8 выполнено
+  менеджеров: 3
+  лидер: Умар Муиддинов — 5 сделок / 11 390 000 RUB
+
+Воронка:
+  new          4 сделки  3 610 000
+  qualification 4 сделки  3 020 000
+  proposal     3 сделки  6 290 000
+  negotiation  3 сделки 10 250 000
+  won          3 сделки  2 260 000
+
+========================================================
+5. js/render.js — ПОСТРОЕНИЕ DOM
+========================================================
+
+Внутренние помощники:
+  create(tag, options, children)  конструктор DOM-узла
+  timeElement(isoDate, label)     <time datetime="...">
+  badge(label, tone)              бейдж статуса
+
+7 экспортируемых render-функций:
+
+  renderMetric(metric)               карточка KPI
+  renderFunnelStage(stage, maxTotal) этап воронки с полосой
+  renderManagerRow(manager, max)     строка нагрузки менеджера
+  renderDealRow(deal, client)        строка таблицы сделок
+  renderActivityCard(...)            карточка активной задачи
+  renderDoneActivity(...)            компактная выполненная задача
+  renderClientCard(client)           карточка клиента
+
+Используемые DOM API:
+  document.createElement()
+  node.textContent
+  node.className
+  node.setAttribute()
+  node.dataset
+  node.style.setProperty()  — CSS-переменная --fill
+  node.append()
+  атрибуты datetime, scope, href, aria-hidden, role
+
+Важно:
+  innerHTML не используется нигде.
+  Все узлы создаются через createElement, текст — через textContent.
+  В сгенерированном DOM нет ни одного div.
+
+Render-функции детерминированы: данные + параметры ->
+DOM-узел, без изменения исходных массивов.
+
+========================================================
+6. js/app.js — СБОРКА И МОНТИРОВАНИЕ
+========================================================
+
+Внутренние функции:
+  mount(selector, nodes)     replaceChildren(...nodes)
+  setText(selector, text)    обновляет текст через textContent
+
+Порядок работы:
+  1. Импортирует clients, deals, activities из data.js.
+  2. Вызывает функции selectors.js: KPI, воронка, менеджеры,
+     сортировки, группы активностей.
+  3. Форматирует значения через format.js.
+  4. Передаёт данные в render.js и получает DOM-узлы.
+  5. Монтирует узлы в контейнеры:
+       #metric-list
+       #funnel-list
+       #manager-list
+       #deal-rows
+       #activity-list
+       #done-list
+       #client-list
+  6. Обновляет подписи секций и счётчики data-count.
+
+Счётчики в сайдбаре:
+  сделки            20
+  активные задачи   12
+  клиенты           16
+  выполнено          8
+
+========================================================
+7. КАКИЕ ВОЗМОЖНОСТИ JS ИСПОЛЬЗОВАНЫ
+========================================================
+
+  ES-модули: import / export
+  стрелочные функции
+  деструктуризация: const { className, text, attrs } = options
+  параметры по умолчанию: { compact = false } = {}
+  шаблонные строки
+  spread: replaceChildren(...nodes), [...deals]
+  оператор ??
+  Map для индексации клиентов по id
+  Object.entries()
+  filter(), map(), reduce(), sort(), forEach(), includes()
+  slice(), split(), replace(), localeCompare(), toUpperCase()
+  Intl.NumberFormat, Intl.DateTimeFormat
+  DOM API: createElement, setAttribute, textContent,
+           append, replaceChildren, querySelector(All)
+
+========================================================
+8. ЧЕГО В JS НЕТ
+========================================================
+
+  внешних библиотек
+  innerHTML
+  fetch и API-запросов
+  localStorage и сохранения состояния
+  обработчиков событий
+  async/await в рабочем коде
+  div в сгенерированном DOM
+
+Страница рендерится один раз при загрузке.
+
+========================================================
+9. КОРОТКО ДЛЯ ЗАЩИТЫ
+========================================================
+
+JS разделён на четыре слоя: данные, форматирование,
+чистые вычисления и DOM-рендер. app.js собирает их в
+статический интерфейс CRM без библиотек, без innerHTML
+и без побочного изменения исходных данных.
+Все показатели — KPI, воронка, конверсия, нагрузка
+менеджеров и группы задач — вычисляются из трёх массивов
+данных через функции selectors.js.

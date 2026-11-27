@@ -21,6 +21,7 @@
 - [Запуск](#run)
 - [Структура](#structure)
 - [Данные](#data)
+- [JS-сводка](#js-summary)
 - [Соответствие заданию](#requirements)
 - [Доступность](#accessibility)
 - [Примечания](#notes)
@@ -93,6 +94,7 @@ crm-sales/
 ├── assets/
 │   └── favicon.svg
 ├── docs/
+│   ├── JS_сводка_crm-sales.txt
 │   ├── preview-desktop.png
 │   └── preview-mobile.png
 ├── styles/
@@ -124,6 +126,14 @@ crm-sales/
 | `activities` | 20 | `planned`, `done`, `overdue` | `checklist[]` |
 
 У каждой записи не менее 8 полей: уникальный `id`, заголовок или описание, статус из фиксированного набора, ISO-дата и вложенный массив или объект. Связи между сущностями построены через `clientId` и `dealId`.
+
+<a id="js-summary"></a>
+
+## JS-сводка
+
+Полная сводка по JavaScript-коду: модули, функции, используемые API, расчёты и короткий вариант для защиты. Файл открывается прямо в GitHub.
+
+[Открыть JS_сводка_crm-sales.txt](docs/JS_сводка_crm-sales.txt)
 
 <a id="requirements"></a>
 
