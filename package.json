@@ -1,0 +1,11 @@
+{
+  "name": "sbyt-crm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Учебный CRM-проект: воронка сделок, клиенты и история взаимодействий.",
+  "scripts": {
+    "dev": "python -m http.server 5173",
+    "start": "python -m http.server 5173"
+  }
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сбыт — обзор продаж</title>
+  <meta name="description" content="Демо-панель CRM для отдела продаж: воронка сделок, клиенты и история взаимодействий.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/content.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <aside class="sidebar" aria-label="Боковая навигация">
+    <a class="brand" href="#overview" aria-label="Сбыт — к обзору">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="9" fill="currentColor"/>
+        <path d="M9 22v-5M16 22V11M23 22V7" fill="none" stroke="#17352c" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Сбыт</strong>
+        <small>CRM отдела продаж</small>
+      </span>
+    </a>
+
+    <nav class="side-nav" aria-label="Разделы панели">
+      <p class="nav-label">Рабочее пространство</p>
+      <ul role="list">
+        <li>
+          <a href="#overview" aria-current="page">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+              <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Обзор</span>
+          </a>
+        </li>
+        <li>
+          <a href="#pipeline">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 5h16l-6 7.2V19l-4 1.6v-8.4L4 5Z"></path>
+            </svg>
+            <span>Воронка</span>
+          </a>
+        </li>
+        <li>
+          <a href="#deals">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="7.5" width="18" height="12.5" rx="2"></rect>
+              <path d="M8.5 7.5V5.8A1.8 1.8 0 0 1 10.3 4h3.4a1.8 1.8 0 0 1 1.8 1.8v1.7M3 12.5h18"></path>
+            </svg>
+            <span>Сделки</span>
+            <span class="nav-count" data-count="deals">—</span>
+          </a>
+        </li>
+        <li>
+          <a href="#activities">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect>
+              <path d="M8 3v4M16 3v4M3.5 10h17M8 14h2M14 14h2M8 17h2"></path>
+            </svg>
+            <span>Активности</span>
+            <span class="nav-count" data-count="open-activities">—</span>
+          </a>
+        </li>
+        <li>
+          <a href="#clients">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="9" cy="7.5" r="3.5"></circle>
+              <path d="M2.8 20.5v-1.6a5.7 5.7 0 0 1 5.7-5.7h1a5.7 5.7 0 0 1 5.7 5.7v1.6M16.5 4.3a3.5 3.5 0 0 1 0 6.7M17.8 13.4a5.7 5.7 0 0 1 3.4 5.2v1.9"></path>
+            </svg>
+            <span>Клиенты</span>
+            <span class="nav-count" data-count="clients">—</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <footer class="side-user">
+      <p class="avatar" aria-hidden="true">УМ</p>
+      <p>
+        <strong>Умар Муиддинов</strong>
+        <span>Менеджер по продажам</span>
+      </p>
+    </footer>
+  </aside>
+
+  <header class="topbar">
+    <p class="topbar-kicker">Рабочее пространство</p>
+    <h1>Обзор продаж</h1>
+    <p class="topbar-meta">
+      <span class="badge" data-tone="neutral">Демо-данные</span>
+      <span class="topbar-date">Срез на <time datetime="2026-11-27">27 ноября 2026</time></span>
+    </p>
+  </header>
+
+  <main class="page" id="main">
+    <section class="metrics" id="overview" aria-labelledby="metrics-title">
+      <h2 class="visually-hidden" id="metrics-title">Ключевые показатели</h2>
+      <ul class="metric-grid" id="metric-list" role="list"></ul>
+    </section>
+
+    <section class="panel pipeline" id="pipeline" aria-labelledby="pipeline-title">
+      <header class="section-head">
+        <p class="section-kicker">01 · Воронка</p>
+        <h2 id="pipeline-title">Путь сделки</h2>
+        <p class="section-note" id="pipeline-summary"></p>
+      </header>
+      <ol class="funnel" id="funnel-list" role="list"></ol>
+    </section>
+
+    <aside class="panel team" aria-labelledby="team-title">
+      <header class="section-head">
+        <p class="section-kicker">02 · Команда</p>
+        <h2 id="team-title">Нагрузка менеджеров</h2>
+        <p class="section-note">Активные сделки</p>
+      </header>
+      <figure class="team-load">
+        <ul id="manager-list" role="list"></ul>
+        <figcaption>Сумма сделок на этапах от «Новой» до «Переговоров».</figcaption>
+      </figure>
+    </aside>
+
+    <section class="panel deals" id="deals" aria-labelledby="deals-title">
+      <header class="section-head">
+        <p class="section-kicker">03 · Сделки</p>
+        <h2 id="deals-title">Портфель сделок</h2>
+        <p class="section-note" id="deals-summary"></p>
+      </header>
+      <figure class="table-scroll">
+        <table class="deals-table">
+          <caption class="visually-hidden">Сделки отдела продаж: клиент, этап, сумма, вероятность, менеджер и планируемая дата закрытия.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Сделка</th>
+              <th scope="col">Этап</th>
+              <th scope="col" class="num">Сумма</th>
+              <th scope="col" class="num">Вероятность</th>
+              <th scope="col">Менеджер</th>
+              <th scope="col">Закрытие</th>
+            </tr>
+          </thead>
+          <tbody id="deal-rows"></tbody>
+        </table>
+      </figure>
+    </section>
+
+    <section class="panel activities" id="activities" aria-labelledby="activities-title">
+      <header class="section-head">
+        <p class="section-kicker">04 · Взаимодействия</p>
+        <h2 id="activities-title">Активности</h2>
+        <p class="section-note" id="activities-summary"></p>
+      </header>
+      <ol class="activity-grid" id="activity-list" role="list"></ol>
+      <details class="done-block">
+        <summary>Выполнено за неделю · <span data-count="done-activities">—</span></summary>
+        <ol class="done-list" id="done-list" role="list"></ol>
+      </details>
+    </section>
+
+    <section class="panel clients" id="clients" aria-labelledby="clients-title">
+      <header class="section-head">
+        <p class="section-kicker">05 · База</p>
+        <h2 id="clients-title">Клиенты</h2>
+        <p class="section-note" id="clients-summary"></p>
+      </header>
+      <ul class="client-grid" id="client-list" role="list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">Сбыт — учебный CRM-проект</p>
+    <address>
+      Санкт-Петербург, наб. реки Мойки, 12
+      <a href="mailto:hello@sbyt.example">hello@sbyt.example</a>
+    </address>
+    <p class="footer-note">© 2026 · Данные обновлены <time datetime="2026-11-27T08:00:00+03:00">27 ноября 2026, 08:00</time></p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
