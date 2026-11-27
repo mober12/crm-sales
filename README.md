@@ -91,10 +91,10 @@ python -m http.server 5173
 ```text
 crm-sales/
 ├── index.html                  # семантический каркас страницы
+├── JS_сводка_crm-sales.txt     # полная сводка по JavaScript
 ├── assets/
 │   └── favicon.svg
 ├── docs/
-│   ├── JS_сводка_crm-sales.txt
 │   ├── preview-desktop.png
 │   └── preview-mobile.png
 ├── styles/
@@ -133,7 +133,7 @@ crm-sales/
 
 Полная сводка по JavaScript-коду: модули, функции, используемые API, расчёты и короткий вариант для защиты. Файл открывается прямо в GitHub.
 
-[Открыть JS_сводка_crm-sales.txt](docs/JS_сводка_crm-sales.txt)
+[Открыть JS_сводка_crm-sales.txt](JS_сводка_crm-sales.txt)
 
 <a id="requirements"></a>
 
