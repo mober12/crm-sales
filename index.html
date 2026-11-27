@@ -97,6 +97,26 @@
   <header class="topbar">
     <p class="topbar-kicker">Рабочее пространство</p>
     <h1>Обзор продаж</h1>
+
+    <fieldset class="theme-switch" aria-label="Тема оформления">
+      <legend class="visually-hidden">Тема оформления</legend>
+      <label class="theme-option">
+        <input type="radio" name="theme" id="theme-light" value="light" checked aria-label="Светлая тема">
+        <span class="theme-swatch" aria-hidden="true"></span>
+        <span class="theme-name">Светлая</span>
+      </label>
+      <label class="theme-option">
+        <input type="radio" name="theme" id="theme-dark" value="dark" aria-label="Тёмная тема">
+        <span class="theme-swatch" aria-hidden="true"></span>
+        <span class="theme-name">Тёмная</span>
+      </label>
+      <label class="theme-option">
+        <input type="radio" name="theme" id="theme-contrast" value="contrast" aria-label="Контрастная тема">
+        <span class="theme-swatch" aria-hidden="true"></span>
+        <span class="theme-name">Контраст</span>
+      </label>
+    </fieldset>
+
     <p class="topbar-meta">
       <span class="badge" data-tone="neutral">Демо-данные</span>
       <span class="topbar-date">Срез на <time datetime="2026-11-27">27 ноября 2026</time></span>
@@ -180,7 +200,7 @@
   <footer class="site-footer">
     <p class="footer-brand">Сбыт — учебный CRM-проект</p>
     <address>
-      Москва Арбатская дом 5 стр 1
+        Москва Арбатская дом 5 стр 1
       <a href="mailto:hello@sbyt.example">hello@sbyt.example</a>
     </address>
     <p class="footer-note">© 2026 · Данные обновлены <time datetime="2026-11-27T08:00:00+03:00">27 ноября 2026, 08:00</time></p>

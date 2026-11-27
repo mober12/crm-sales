@@ -61,9 +61,17 @@ html {
   grid-template-rows: auto auto;
   align-items: center;
   column-gap: var(--space-5);
+  row-gap: 2px;
   padding: 18px var(--page-pad) 16px;
   background: var(--bg-page);
   border-bottom: 1px solid var(--border-soft);
+}
+
+.theme-switch {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: center;
 }
 
 .topbar-kicker {
@@ -84,9 +92,10 @@ html {
 
 .topbar-meta {
   grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-row: 2;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--space-4);
   font-size: var(--text-sm);
   color: var(--text-muted);
@@ -185,13 +194,20 @@ html {
 
   .topbar {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto auto auto;
     row-gap: var(--space-2);
+  }
+
+  .theme-switch {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
   }
 
   .topbar-meta {
     grid-column: 1;
-    grid-row: 3;
+    grid-row: 4;
+    justify-content: flex-start;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-3);
     white-space: normal;

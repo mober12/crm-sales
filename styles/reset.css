@@ -96,7 +96,7 @@ address {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent, #245c4a);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 

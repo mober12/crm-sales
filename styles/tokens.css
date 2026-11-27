@@ -31,6 +31,9 @@
   --accent-strong: #184535;
   --accent-soft: #dfeae3;
   --accent-contrast: #f7f4ec;
+  --on-accent: #f7f4ec;
+  --on-accent-muted: rgba(247, 244, 236, 0.68);
+  --on-accent-faint: rgba(247, 244, 236, 0.38);
 
   /* Состояния */
   --success: #2f7d52;
@@ -41,6 +44,13 @@
   --danger-soft: #f5e2df;
   --info: #35689c;
   --info-soft: #e2ebf4;
+
+  /* Дополнительные поверхности */
+  --row-hover: #f8f5ed;
+  --sidebar-accent: #e8d9b8;
+  --stage-new: #b4c1b7;
+  --stage-qualification: #8caa98;
+  --stage-proposal: #5d8b76;
 
   /* Отступы: 6 шагов, 4 → 48 */
   --space-1: 4px;
@@ -88,6 +98,114 @@
   --speed-fast: 160ms;
 }
 
+/* ------------------------------------------------------------------
+   Тёмная тема: включается радиокнопкой в шапке, без JavaScript
+------------------------------------------------------------------ */
+:root:has(#theme-dark:checked) {
+  color-scheme: dark;
+
+  --bg-page: #121815;
+  --bg-surface: #1a211d;
+  --bg-raised: #212a25;
+  --bg-inset: #101613;
+  --bg-sidebar: #0d1512;
+  --sidebar-text: #bdccc3;
+  --sidebar-muted: #83988d;
+  --sidebar-strong: #f0f3ec;
+  --sidebar-line: rgba(240, 243, 236, 0.12);
+  --sidebar-hover: rgba(240, 243, 236, 0.06);
+  --sidebar-active: rgba(240, 243, 236, 0.11);
+  --sidebar-accent: #e0b45f;
+
+  --text-strong: #f3f1e8;
+  --text-base: #ccd4cd;
+  --text-muted: #9aa89f;
+  --text-inverse: #121815;
+
+  --border-soft: #2e3933;
+  --border-strong: #4a5a51;
+
+  --accent: #71bd97;
+  --accent-strong: #94d3b1;
+  --accent-soft: #1f3a2e;
+  --accent-contrast: #0e1b14;
+  --on-accent: #0e1b14;
+  --on-accent-muted: rgba(14, 27, 20, 0.72);
+  --on-accent-faint: rgba(14, 27, 20, 0.44);
+
+  --success: #71bd97;
+  --success-soft: #1d352a;
+  --warning: #e0b45f;
+  --warning-soft: #3a2f1c;
+  --danger: #e3857d;
+  --danger-soft: #3a2422;
+  --info: #7faede;
+  --info-soft: #1e2d3d;
+
+  --row-hover: #1d2621;
+  --stage-new: #50645a;
+  --stage-qualification: #719b84;
+  --stage-proposal: #9ccbb0;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 1px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.26);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.32);
+}
+
+/* ------------------------------------------------------------------
+   Контрастная тема: высокий контраст, заметные границы и акцент
+------------------------------------------------------------------ */
+:root:has(#theme-contrast:checked) {
+  color-scheme: light;
+
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-inset: #eef1f4;
+  --bg-sidebar: #0b1f3a;
+  --sidebar-text: #e8f0fb;
+  --sidebar-muted: #b8cbe6;
+  --sidebar-strong: #ffffff;
+  --sidebar-line: rgba(255, 255, 255, 0.24);
+  --sidebar-hover: rgba(255, 255, 255, 0.1);
+  --sidebar-active: rgba(255, 255, 255, 0.16);
+  --sidebar-accent: #ffd166;
+
+  --text-strong: #0a0a0a;
+  --text-base: #1a1a1a;
+  --text-muted: #3d3d3d;
+  --text-inverse: #ffffff;
+
+  --border-soft: #8a8a8a;
+  --border-strong: #1a1a1a;
+
+  --accent: #0047b3;
+  --accent-strong: #00337f;
+  --accent-soft: #dbe8ff;
+  --accent-contrast: #ffffff;
+  --on-accent: #ffffff;
+  --on-accent-muted: rgba(255, 255, 255, 0.9);
+  --on-accent-faint: rgba(255, 255, 255, 0.72);
+
+  --success: #0a6b32;
+  --success-soft: #ddf5e6;
+  --warning: #7a4a00;
+  --warning-soft: #fff0d2;
+  --danger: #a11212;
+  --danger-soft: #ffe1e1;
+  --info: #0047b3;
+  --info-soft: #dbe8ff;
+
+  --row-hover: #eaf1ff;
+  --stage-new: #5c6b7a;
+  --stage-qualification: #2f6da8;
+  --stage-proposal: #0047b3;
+
+  --shadow-sm: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 0 0 2px rgba(0, 71, 179, 0.18);
+  --shadow-lg: 0 0 0 3px rgba(0, 71, 179, 0.24);
+}
+
 ::selection {
   background: var(--accent);
   color: var(--accent-contrast);
@@ -96,6 +214,9 @@
 body {
   background-color: var(--bg-page);
   color: var(--text-base);
+  transition:
+    background-color var(--speed-fast) var(--ease-out),
+    color var(--speed-fast) var(--ease-out);
   font-family: var(--font-body);
   font-size: var(--text-base);
   font-weight: 400;

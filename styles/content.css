@@ -41,7 +41,7 @@
 }
 
 .deals-table tbody tr:hover {
-  background: #f8f5ed;
+  background: var(--row-hover);
 }
 
 .deals-table tbody tr:last-child td,
