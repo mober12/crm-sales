@@ -19,7 +19,7 @@
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <aside class="sidebar" aria-label="Боковая навигация">
-    <a class="brand" href="#overview" aria-label="Сбыт — к обзору">
+    <a class="brand" href="#overview">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
         <rect width="32" height="32" rx="9" fill="currentColor"/>
         <path d="M9 22v-5M16 22V11M23 22V7" fill="none" stroke="#17352c" stroke-width="2.6" stroke-linecap="round"/>
@@ -120,6 +120,7 @@
     <p class="topbar-meta">
       <span class="badge" data-tone="neutral">Демо-данные</span>
       <span class="topbar-date">Срез на <time datetime="2026-11-27">27 ноября 2026</time></span>
+      <button class="button" id="open-deal-modal" type="button">Новая сделка</button>
     </p>
   </header>
 
@@ -156,22 +157,29 @@
         <h2 id="deals-title">Портфель сделок</h2>
         <p class="section-note" id="deals-summary"></p>
       </header>
-      <figure class="table-scroll">
-        <table class="deals-table">
-          <caption class="visually-hidden">Сделки отдела продаж: клиент, этап, сумма, вероятность, менеджер и планируемая дата закрытия.</caption>
-          <thead>
-            <tr>
-              <th scope="col">Сделка</th>
-              <th scope="col">Этап</th>
-              <th scope="col" class="num">Сумма</th>
-              <th scope="col" class="num">Вероятность</th>
-              <th scope="col">Менеджер</th>
-              <th scope="col">Закрытие</th>
-            </tr>
-          </thead>
-          <tbody id="deal-rows"></tbody>
-        </table>
-      </figure>
+      <p class="tabs" role="tablist" aria-label="Фильтр сделок">
+        <button type="button" role="tab" id="tab-all" aria-controls="deals-panel" aria-selected="true" tabindex="0" data-filter="all">Все</button>
+        <button type="button" role="tab" id="tab-active" aria-controls="deals-panel" aria-selected="false" tabindex="-1" data-filter="active">Активные</button>
+        <button type="button" role="tab" id="tab-closed" aria-controls="deals-panel" aria-selected="false" tabindex="-1" data-filter="closed">Завершённые</button>
+      </p>
+      <section class="tab-panel" role="tabpanel" id="deals-panel" aria-labelledby="tab-all" tabindex="0">
+        <figure class="table-scroll">
+          <table class="deals-table">
+            <caption class="visually-hidden">Сделки отдела продаж: клиент, этап, сумма, вероятность, менеджер и планируемая дата закрытия.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Сделка</th>
+                <th scope="col">Этап</th>
+                <th scope="col" class="num">Сумма</th>
+                <th scope="col" class="num">Вероятность</th>
+                <th scope="col">Менеджер</th>
+                <th scope="col">Закрытие</th>
+              </tr>
+            </thead>
+            <tbody id="deal-rows"></tbody>
+          </table>
+        </figure>
+      </section>
     </section>
 
     <section class="panel activities" id="activities" aria-labelledby="activities-title">
@@ -205,6 +213,45 @@
     </address>
     <p class="footer-note">© 2026 · Данные обновлены <time datetime="2026-11-27T08:00:00+03:00">27 ноября 2026, 08:00</time></p>
   </footer>
+
+  <dialog class="modal" id="deal-modal" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <form class="modal-form" id="deal-form" novalidate>
+      <header class="modal-head">
+        <h2 id="modal-title">Новая сделка</h2>
+        <button type="button" class="icon-button" id="close-modal" aria-label="Закрыть окно">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </header>
+      <p class="visually-hidden" id="modal-desc">Заполните название, сумму и email клиента. Все поля обязательны.</p>
+
+      <div class="form-field">
+        <label for="deal-title">Название сделки</label>
+        <input id="deal-title" name="title" type="text" required minlength="4" maxlength="80" autocomplete="off" aria-describedby="deal-title-error">
+        <p class="field-error" id="deal-title-error" role="alert"></p>
+      </div>
+
+      <div class="form-field">
+        <label for="deal-amount">Сумма, ₽</label>
+        <input id="deal-amount" name="amount" type="number" min="1000" step="1000" required inputmode="numeric" aria-describedby="deal-amount-error">
+        <p class="field-error" id="deal-amount-error" role="alert"></p>
+      </div>
+
+      <div class="form-field">
+        <label for="deal-email">Email клиента</label>
+        <input id="deal-email" name="email" type="email" required autocomplete="email" aria-describedby="deal-email-error">
+        <p class="field-error" id="deal-email-error" role="alert"></p>
+      </div>
+
+      <footer class="modal-foot">
+        <button type="button" class="button button--ghost" id="cancel-modal">Отмена</button>
+        <button type="submit" class="button">Сохранить</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-label="Уведомления"></div>
 
   <script type="module" src="js/app.js"></script>
 </body>

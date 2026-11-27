@@ -196,6 +196,23 @@ export function renderDealRow(deal, client) {
   ]);
 }
 
+export function renderDealRows(deals, clientsById) {
+  if (deals.length === 0) {
+    return [
+      create("tr", {}, [
+        create("td", { className: "empty-state-cell", attrs: { colspan: "6" } }, [
+          create("p", { className: "empty-state" }, [
+            create("span", { text: "◎", attrs: { "aria-hidden": "true" } }),
+            create("span", { text: "Сделок по этому фильтру нет" }),
+          ]),
+        ]),
+      ]),
+    ];
+  }
+
+  return deals.map((deal) => renderDealRow(deal, clientsById.get(deal.clientId)));
+}
+
 export function renderActivityCard(activity, client) {
   const status = ACTIVITY_STATUSES[activity.status];
   const priority =

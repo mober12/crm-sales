@@ -19,7 +19,7 @@
   /* Текст: 3 уровня */
   --text-strong: #1b1a17;
   --text-base: #45423b;
-  --text-muted: #6d6960;
+  --text-muted: #5c584f;
   --text-inverse: #f6f2e8;
 
   /* Границы: 2 уровня */
@@ -32,13 +32,13 @@
   --accent-soft: #dfeae3;
   --accent-contrast: #f7f4ec;
   --on-accent: #f7f4ec;
-  --on-accent-muted: rgba(247, 244, 236, 0.68);
-  --on-accent-faint: rgba(247, 244, 236, 0.38);
+  --on-accent-muted: rgba(247, 244, 236, 0.82);
+  --on-accent-faint: rgba(247, 244, 236, 0.8);
 
   /* Состояния */
-  --success: #2f7d52;
+  --success: #2a7049;
   --success-soft: #e2efe6;
-  --warning: #9a6514;
+  --warning: #8a5a10;
   --warning-soft: #f5ead5;
   --danger: #a8423a;
   --danger-soft: #f5e2df;
@@ -130,8 +130,8 @@
   --accent-soft: #1f3a2e;
   --accent-contrast: #0e1b14;
   --on-accent: #0e1b14;
-  --on-accent-muted: rgba(14, 27, 20, 0.72);
-  --on-accent-faint: rgba(14, 27, 20, 0.44);
+  --on-accent-muted: rgba(14, 27, 20, 0.82);
+  --on-accent-faint: rgba(14, 27, 20, 0.8);
 
   --success: #71bd97;
   --success-soft: #1d352a;
@@ -185,7 +185,7 @@
   --accent-contrast: #ffffff;
   --on-accent: #ffffff;
   --on-accent-muted: rgba(255, 255, 255, 0.9);
-  --on-accent-faint: rgba(255, 255, 255, 0.72);
+  --on-accent-faint: rgba(255, 255, 255, 0.82);
 
   --success: #0a6b32;
   --success-soft: #ddf5e6;
